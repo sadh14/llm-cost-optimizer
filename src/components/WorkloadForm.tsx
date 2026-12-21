@@ -1,5 +1,5 @@
 "use client";
-
+import IntakeBox from "./IntakeBox";
 import { useEffect, useState } from "react";
 import { computeReport } from "../lib/engine";
 import { MODELS } from "../lib/models";
@@ -35,6 +35,7 @@ export default function WorkloadForm() {
   const [lines, setLines] = useState<WorkloadLine[]>(loadLines);
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [inferred, setInferred] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
     try {
@@ -65,9 +66,21 @@ export default function WorkloadForm() {
 
   return (
     <div>
+      <IntakeBox
+        onApply={(newLines, inf) => {
+          setLines(newLines);
+          setInferred(inf);
+          setReport(null);
+        }}
+      />
       <form onSubmit={onSubmit} className="space-y-6" noValidate>
         {lines.map((line, i) => (
           <fieldset key={line.id} className="rounded-xl border border-stone-300 bg-white p-5">
+                        {inferred[line.id]?.length ? (
+              <p className="mb-3 rounded bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                AI estimated these values (please check): {inferred[line.id].join(", ")}
+              </p>
+            ) : null}
             <legend className="px-2 font-semibold">Workload line {i + 1}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
