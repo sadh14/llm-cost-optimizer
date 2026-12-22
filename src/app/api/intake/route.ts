@@ -38,7 +38,8 @@ export async function POST(req: Request) {
           generationConfig: {
             responseMimeType: "application/json",
             temperature: 0.2,
-            maxOutputTokens: 1200,
+            maxOutputTokens: 4000,
+            thinkingConfig: { thinkingLevel: "minimal" },
           },
         }),
         signal: AbortSignal.timeout(12_000),
