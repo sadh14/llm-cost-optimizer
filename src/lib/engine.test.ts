@@ -96,6 +96,18 @@ describe("cost engine", () => {
     expect(r.routedShare).toBe(0.4);
     expect(r.savings.routing).toBeCloseTo(9.65, 6); // 25 -> 15.35
   });
+  it("routes easy good_enough traffic to the cheapest model; the rest stays on the recommended one", () => {
+    const r = computeLine(line({ quality: "good_enough" }), [big, mid, small]);
+    expect(r.recommendedModelId).toBe("mid");
+    expect(r.routedToModelId).toBe("small");
+    expect(r.routedShare).toBe(0.4);
+    expect(r.savings.routing).toBeGreaterThan(0);
+  });
+
+  it("never routes frontier traffic to a lower-tier model", () => {
+    const r = computeLine(line({ quality: "frontier" }), [big, mid, small]);
+    expect(r.routedToModelId).toBeNull();
+  });
 
   it("applies the flat committed-capacity discount last", () => {
     const r = computeLine(line(), [big]);

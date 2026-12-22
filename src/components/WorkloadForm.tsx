@@ -1,25 +1,41 @@
 "use client";
-import IntakeBox from "./IntakeBox";
+
 import { useEffect, useState } from "react";
 import { computeReport } from "../lib/engine";
 import { MODELS } from "../lib/models";
-import {
-  QUALITY_LABELS,
-  TASK_LABELS,
-  newLine,
-  workloadSchema,
-} from "../lib/workload";
+import { QUALITY_LABELS, TASK_LABELS, newLine, workloadSchema } from "../lib/workload";
 import type { QualityNeed, Report, TaskType, WorkloadLine } from "../lib/types";
+import IntakeBox from "./IntakeBox";
 import Results from "./Results";
+import SavePanel from "./SavePanel";
 
 const STORAGE_KEY = "tokentrim:workload:v1";
+
+function sanitizeLine(item: Partial<WorkloadLine>): WorkloadLine {
+  const base = newLine();
+  const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite(v) ? v : d);
+  const share = (v: unknown, d: number) => Math.min(1, Math.max(0, num(v, d)));
+  return {
+    id: typeof item.id === "string" && item.id ? item.id : base.id,
+    modelId: MODELS.some((m) => m.id === item.modelId) ? (item.modelId as string) : base.modelId,
+    requestsPerMonth: Math.round(num(item.requestsPerMonth, base.requestsPerMonth)),
+    inputTokens: num(item.inputTokens, base.inputTokens),
+    outputTokens: num(item.outputTokens, base.outputTokens),
+    task: item.task && item.task in TASK_LABELS ? item.task : base.task,
+    quality: item.quality && item.quality in QUALITY_LABELS ? item.quality : base.quality,
+    prefixShare: share(item.prefixShare, base.prefixShare),
+    batchableShare: share(item.batchableShare, base.batchableShare),
+  };
+}
 
 function loadLines(): WorkloadLine[] {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = workloadSchema.safeParse(JSON.parse(raw));
-      if (parsed.success) return parsed.data.lines;
+      const stored = JSON.parse(raw) as { lines?: unknown };
+      if (Array.isArray(stored.lines) && stored.lines.length > 0) {
+        return stored.lines.slice(0, 8).map((l) => sanitizeLine(l as Partial<WorkloadLine>));
+      }
     }
   } catch {
     // Storage unavailable or corrupt: start fresh.
@@ -28,8 +44,7 @@ function loadLines(): WorkloadLine[] {
 }
 
 const providers = Array.from(new Set(MODELS.map((m) => m.provider)));
-const inputClass =
-  "mt-1 w-full rounded-md border border-stone-400 bg-white px-2 py-1.5 text-stone-900";
+const inputClass = "mt-1 w-full rounded-md border border-stone-400 bg-white px-2 py-1.5 text-stone-900";
 
 export default function WorkloadForm() {
   const [lines, setLines] = useState<WorkloadLine[]>(loadLines);
@@ -73,15 +88,16 @@ export default function WorkloadForm() {
           setReport(null);
         }}
       />
+
       <form onSubmit={onSubmit} className="space-y-6" noValidate>
         {lines.map((line, i) => (
           <fieldset key={line.id} className="rounded-xl border border-stone-300 bg-white p-5">
-                        {inferred[line.id]?.length ? (
+            <legend className="px-2 font-semibold">Workload line {i + 1}</legend>
+            {inferred[line.id]?.length ? (
               <p className="mb-3 rounded bg-amber-50 px-3 py-2 text-sm text-amber-900">
                 AI estimated these values (please check): {inferred[line.id].join(", ")}
               </p>
             ) : null}
-            <legend className="px-2 font-semibold">Workload line {i + 1}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
                 Current model
@@ -197,7 +213,12 @@ export default function WorkloadForm() {
         )}
       </form>
 
-      {report && <Results report={report} lines={lines} />}
+      {report && (
+        <>
+          <Results report={report} lines={lines} />
+          <SavePanel lines={lines} report={report} />
+        </>
+      )}
     </div>
   );
 }

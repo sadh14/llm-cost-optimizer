@@ -50,7 +50,7 @@ export default function IntakeBox({
         onChange={(e) => setText(e.target.value)}
         placeholder="We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."
       />
-      <div className="mt-2 flex items-center gap-3">
+      <div className="mt-2 flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={run}
@@ -60,9 +60,13 @@ export default function IntakeBox({
           {busy ? "Reading…" : "Fill the form for me"}
         </button>
         <span className="text-xs text-stone-600">
-          Optional. AI only fills the form. Every cost is calculated by plain code.
+          Optional. AI only fills the form, every cost is calculated by plain code.
         </span>
       </div>
+      <p className="mt-2 text-xs text-stone-600">
+        Your text is sent to Google&apos;s Gemini API (free tier, which Google may use to improve its
+        products). Please don&apos;t paste secrets or customer data.
+      </p>
       {message && (
         <p role="status" className="mt-2 text-sm text-stone-800">
           {message}

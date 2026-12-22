@@ -5,9 +5,15 @@ import { LIMITS, checkLimits, resetLimits } from "./limits";
 const good = {
   lines: [
     {
-      modelId: "gpt-6-3-astra", requestsPerMonth: 40000, inputTokens: 1500,
-      outputTokens: 300, task: "chat", quality: "good_enough",
-      prefixShare: 0.6, batchableShare: 0, inferred: ["inputTokens"],
+      modelId: "gpt-6-3-astra",
+      requestsPerMonth: 40000,
+      inputTokens: 1500,
+      outputTokens: 300,
+      task: "chat",
+      quality: "good_enough",
+      prefixShare: 0.6,
+      batchableShare: 0,
+      inferred: ["inputTokens"],
     },
   ],
 };

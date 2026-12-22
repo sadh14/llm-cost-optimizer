@@ -106,14 +106,17 @@ function routingTarget(
   catalog: ModelInfo[],
   base: ModelInfo,
 ): ModelInfo | null {
+  // Routing sends only the EASY share of traffic to the cheapest model. The hard
+  // share stays on the recommended model, which already meets the quality bar.
+  // If the user must stay frontier, nothing is routed.
   if (line.quality === "frontier") return null;
+
   const cheapest = catalog
     .filter((m) => m.tiers[line.task] >= 1)
     .sort((a, b) => blendedPrice(a, line) - blendedPrice(b, line))[0];
   if (!cheapest) return null;
-  return blendedPrice(cheapest, line) < blendedPrice(base, line)
-    ? cheapest
-    : null;
+
+  return blendedPrice(cheapest, line) < blendedPrice(base, line) ? cheapest : null;
 }
 
 /**
