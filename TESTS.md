@@ -2,9 +2,9 @@
 
 Run everything: `npm test` (Vitest). CI runs lint, type-check and tests on every push to main.
 
-**25 tests in 5 files**
+**27 tests in 5 files**
 
-## `src/lib/engine.test.ts` (12 tests, cost engine)
+## `src/lib/engine.test.ts` (14 tests, cost engine)
 1. computes current monthly cost from per-token prices
 2. downgrades to the cheapest model that meets the quality need
 3. never downgrades or routes when quality must stay frontier
@@ -13,10 +13,12 @@ Run everything: `npm test` (Vitest). CI runs lint, type-check and tests on every
 6. computes caching savings on the recommended model, not the replaced one
 7. applies the batch discount only to the batchable share
 8. routes the easy share to a small model and keeps the rest
-9. applies the flat committed-capacity discount last
-10. **does not double count: lever savings add up exactly to total savings**
-11. throws on an unknown model id
-12. classifies savings verdicts honestly (under $50 efficient, over $1,000 high)
+9. routes easy good_enough traffic to the cheapest model; the rest stays on the recommended one
+10. never routes frontier traffic to a lower-tier model
+11. applies the flat committed-capacity discount last
+12. **does not double count: lever savings add up exactly to total savings**
+13. throws on an unknown model id
+14. classifies savings verdicts honestly (under $50 efficient, over $1,000 high)
 
 ## `src/lib/models.test.ts` (3 tests, price catalog)
 - unique ids and at least six providers

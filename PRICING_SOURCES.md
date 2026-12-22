@@ -40,9 +40,10 @@ against the official page listed. Where a price needed an assumption, it is note
 - Only two models are listed, so there is no separate "mid" model.
 
 ## Groq (open-weight models)
-- Batch: 50% off. Batch does not stack with prompt caching (batch tokens bill at the batch rate regardless of cache status) — https://console.groq.com/docs/batch — checked 2026-12-21
+- GPT-OSS 120B: input $0.33 / cached input $0.17 / output $0.71 — https://console.groq.com/docs/model/openai/gpt-oss-120b — checked 2026-12-20
 - GPT-OSS 20B: input $0.17 / cached input $0.09 / output $0.36 — https://console.groq.com/docs/model/openai/gpt-oss-20b — checked 2026-12-20
-- **Prices rose on 2026-12-01.** Many third-party articles still show $0.15/$0.60 and $0.075/$0.30. I used only the official pages.
-- Groq's public pricing page (groq.com/pricing) has been removed; prices are published in the docs only.
-- Batch 50% and "batch does not stack with caching" come from secondary sources, not Groq's batch page. **To verify.**
-- Only two models are priced on official pages that I verified. Llama models were not included.
+- Batch: 50% off synchronous API pricing — https://console.groq.com/docs/batch — checked 2026-12-21.
+- Batch discounts do not stack with prompt caching. Batch tokens are billed at the batch rate regardless of cache status, as stated in the official Batch API documentation.
+- Older third-party pricing articles showed different rates. The model catalog uses the rates recorded from the official model documentation.
+- The calculator compares batch pricing with synchronous pricing including caching, selecting the cheaper option without combining both discounts.
+- Only GPT-OSS 120B and GPT-OSS 20B are included in the catalog. Llama models were not included.

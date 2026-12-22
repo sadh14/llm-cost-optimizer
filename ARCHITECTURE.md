@@ -35,7 +35,7 @@ Next.js (App Router) with TypeScript: server routes keep API keys off the client
 ## Keeping LLM cost and latency bounded
 
 - The LLM is used in one place only (intake). Everything else is deterministic.
-- Input is capped at 1,000 characters and output at 1,200 tokens, with a 12-second timeout.
+- Input is capped at 1,000 characters and output at 4000 tokens, with a 12-second timeout.
 - Limits: 5 intake calls per IP per hour, 300 calls per day in total, then the UI falls back to the manual form with a clear message.
 - The Gemini key is on the free tier (Google AI Studio shows "Free tier"; no billing account is attached), so a visitor cannot create a charge. Worst case: the helper stops working and the form still works.
 - Known weakness: the counters are in memory and reset when a serverless instance restarts, so the per-IP and daily limits are best effort, not exact.

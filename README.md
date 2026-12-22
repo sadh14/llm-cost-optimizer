@@ -2,12 +2,12 @@
 
 TokenTrim is a free web app that shows engineers and founders what they spend on LLM APIs today, which cheaper models would still meet their quality bar, and which pricing levers (caching, batch, routing) they are missing. It is built as a lead-generation asset for Meterline (a fictional company that sells discounted committed API capacity), and every report has its own shareable link and preview image.
 
-**Live app:** [FILL: your Vercel URL]
-**Demo video:** [FILL: your video link]
+**Live app:** https://llm-cost-optimizer-eight-psi.vercel.app/
+**Demo video:** https://youtu.be/mKgq27A_w5s
 
 ## Screenshots
 
-[FILL: add 3+ screenshots to a `docs/` folder and reference them here, e.g.]
+
 ![Form](docs/form.png)
 ![Results](docs/results.png)
 ![Share card](docs/share-card.png)
@@ -20,7 +20,7 @@ cd llm-cost-optimizer
 npm install
 # create .env.local with the variables below
 npm run dev          # http://localhost:3000
-npm test             # 25 unit tests
+npm test             # 27 unit tests
 npm run lint && npm run typecheck
 ```
 
@@ -49,3 +49,13 @@ Import the repo in Vercel, add the variables above, deploy. No build settings ne
 ## Files
 
 See `ARCHITECTURE.md`, `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `PROMPTS.md`, `TESTS.md`, `BUILD_LOG.md`, `RETRO.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `CUSTOMER_CONVERSATIONS.md`, `LANDING_COPY.md`, `METRICS.md`, `DEVLOG.md`.
+
+## Lighthouse Mobile Results
+
+| Category | Score |
+|---|---:|
+| Performance | 89 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+
+Tested on December 22, 2026 using Lighthouse 13.6.0.

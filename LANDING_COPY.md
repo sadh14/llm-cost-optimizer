@@ -1,8 +1,8 @@
 # Landing copy
 
-**Hero headline (8 words):** Find out if you're overpaying for LLM APIs
+**Hero headline:** Find out if you're overpaying for LLM APIs
 
-**Subheadline (23 words):** Describe your workload in plain English. Get an instant cost breakdown, cheaper model options and the pricing levers you're missing. Free, no login.
+**Subheadline:** Describe your workload in plain English. Get an instant cost breakdown, cheaper model options and the pricing levers you're missing. Free, no login.
 
 **Primary CTA:** Show my savings
 

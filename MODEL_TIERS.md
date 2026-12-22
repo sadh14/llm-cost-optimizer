@@ -2,7 +2,7 @@
 
 Tiers used by the engine: **3 = Frontier**, **2 = Strong**, **1 = Basic**. The user's quality requirement maps to a minimum tier: "must stay frontier" = 3, "good enough" = 2, "cheapest that works" = 1.
 
-**Honest limit:** I did not run my own benchmarks. A tier is a starting hypothesis built from how each provider positions the model, and the UI tells users to test a cheaper model on their own data before switching (a point two practitioners I spoke to made independently). Where I had no source beyond price class I say "judgment".
+**Honest limit:** I did not run my own benchmarks. Each tier is a starting hypothesis based on provider descriptions, vendor-reported benchmarks where available, and my judgment. The UI tells users to test a cheaper model on their own data before switching. My customer conversation reinforced the importance of evaluating quality alongside cost. Where I had no source beyond price class, I say "judgment".
 
 ## Placements
 
@@ -28,5 +28,5 @@ Tiers used by the engine: **3 = Frontier**, **2 = Strong**, **1 = Basic**. The u
 
 - **Conservative on purpose.** When unsure I assigned the lower tier. This under-recommends cheap models rather than telling someone to downgrade into worse quality.
 - **One task-specific rule** (Haiku 5.5 = tier 2 for classification) because Anthropic's own description names that task. Every other model has the same tier across task types, which is a simplification.
-- **Next step:** replace "judgment" rows with per-task leaderboard evidence. [FILL: after opening https://artificialanalysis.ai, add one model-page link for OpenAI, Mistral and DeepSeek rows you can confirm.]
-- Quality is not the same as "good enough for you". Practitioners told me the only reliable test is rerunning real past tasks on the cheaper model and checking format, nuance and failures, which is why every recommendation carries a "verify before you switch" note.
+- **Next step:** Validate the judgment-based placements against independent, task-specific benchmarks and real workload evaluations. Until then, these tiers remain estimates rather than independently verified quality rankings.
+- Quality is not the same as "good enough for you". My customer conversation reinforced the importance of routing by task type and evaluating quality alongside cost. This is why every recommendation carries a "verify before you switch" note.

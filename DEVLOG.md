@@ -15,4 +15,4 @@ Known issues, stated honestly:
 - Resend without a verified domain can only email my own address. The lead is still stored, the UI shows the share link, and the response says honestly whether the email was sent.
 - DeepSeek and Groq only have two verified models each, so they do not have a separate "mid" model.
 - Only 1 customer conversation was completed (see CUSTOMER_CONVERSATIONS.md).
-- CI status: [FILL: "green on latest commit" or explain].
+- CI status: The latest verified GitHub Actions run passed lint, type-check and automated tests.

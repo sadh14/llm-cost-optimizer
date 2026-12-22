@@ -1,20 +1,28 @@
 # Retro
 
-> Drafts based on what really happened. Before submitting, rewrite each answer in your own words and delete anything that did not happen the way it is written.
-
 ## 1. The hardest bug and how I found it
 
-My first CI run on GitHub failed even though lint, type-check and tests all passed on my laptop. [EDIT: write what you actually suspected first.] Reading the failing step in the Actions log showed it was `tsc --noEmit`, not lint or tests: "Cannot find name 'LayoutProps'" in `layout.tsx`. That type is not written by me. Next.js 16 generates it into a hidden folder when the dev server runs, so on my laptop it already existed, and on GitHub's clean machine it did not. The fix was to run `next typegen` before `tsc` in the `typecheck` script. I verified the fix by deleting my local `.next` folder and running the script from clean, which passed, and the next CI run went green. The lesson I wrote down: if it passes on my machine and fails in CI, look for files my machine generated that CI doesn't have, and always read the failing step instead of guessing. It also confirmed why I set CI up on day two: a green local run is not the same as a green clean build.
+My first CI run on GitHub failed even though lint, type-check and tests all passed on my laptop. Reading the failing step in the Actions log showed it was `tsc --noEmit`, not lint or tests: "Cannot find name 'LayoutProps'" in `layout.tsx`. Next.js 16 generates this type during development, so it existed on my laptop but was missing in the clean CI environment.
+
+The fix was to run `next typegen` before `tsc` in the `typecheck` script. This taught me to check for generated files and differences between local and CI environments instead of repeatedly running the same commands. It also confirmed why setting up CI early was useful: a successful local run is not the same as a successful clean build.
 
 ## 2. A decision I reversed
 
-[EDIT to match what you really remember; keep it true.] At first I took model prices from the first search results and comparison articles, because they were quick and looked consistent with each other. When I checked Groq's own docs page I found GPT-OSS 120B listed at $0.33 input and $0.71 output, while several articles still said $0.15 and $0.60. A third-party tracker said Groq had raised prices on December 1. That changed my mind: from then on I only used each provider's official page, wrote the check date next to every price, and marked anything I could not verify as "to verify" until I opened the page myself (I did this for the Mistral and Groq batch discounts). It also changed the product: prices are now data with sources and dates, not numbers hidden in code, and the FAQ says exactly how accurate they are. The reversal cost me about an hour but removed the biggest risk in the whole project: a cost calculator with stale prices.
+At first I took model prices from search results and comparison articles because they were quick and looked consistent with each other. When I checked Groq's own documentation, I found GPT-OSS 120B listed at $0.33 input and $0.71 output, while several articles still showed older prices.
+
+That changed my approach. I prioritised official provider documentation, recorded pricing sources and check dates, and marked uncertain information for verification. Groq was an example where secondary sources helped identify a possible pricing change, but the official model documentation was used for the catalog prices. I also checked the official Mistral and Groq batch documentation.
+
+This changed the product itself: pricing became structured catalog data with documented sources and dates. I learned that a cost calculator is only useful when its pricing assumptions are transparent and reasonably up to date.
 
 ## 3. How my intake prompt evolved
 
-[FILL: write this after you test the live intake box. Template below. Keep it 150 to 400 words and true.]
+While developing the plain-English intake, I realised that asking an LLM to return JSON was not enough to make the calculator reliable. The returned data also needed to be checked before being used in cost calculations.
 
-My first version of the prompt only asked for JSON with the form fields. I tested it with: "[paste the exact input that broke it]". It [describe what went wrong: wrong model id, numbers outside the range, missing fields, wrapped in text]. I fixed it by [describe: closed list of model ids, the `inferred` field, stricter schema, shorter output cap, injection guard] and tested again with the same input, which now [describe the result]. The part that did not change is that the output is always validated in code, so a bad answer can only ever lead to the manual form, never to a wrong number in the report.
+The final prompt provides a closed list of supported model IDs and asks Gemini to identify inferred values. The returned data is validated using a Zod schema, which checks model IDs, required fields and numeric ranges. Inferred values are highlighted so users can review them before calculating their costs.
+
+The automated intake tests cover valid data, unsupported model IDs, invalid values and preservation of inferred fields. The implementation also handles API failures, timeouts and invalid responses by allowing the user to continue with the manual form.
+
+I did not document a controlled before-and-after live prompt experiment, so I cannot claim a measured improvement in prompt accuracy. My main learning was that prompt instructions, schema validation and fallback handling need to work together. Testing more real-world workload descriptions would be my next step.
 
 ## 4. How I used AI coding tools
 
@@ -22,10 +30,8 @@ I used Claude (claude.ai chat) throughout: planning the six-day schedule, scaffo
 
 ## 5. Self-rating (1 to 10)
 
-[EDIT these to what you honestly believe.]
-
-- **Discipline: 7.** I committed on every day of the window and logged each day, but I started late on day one and left docs and deployment to the last two days.
-- **Code quality: 7.** Typed, small pure functions and 25 tests, but some UI code is repetitive and the rate limits are in memory.
-- **Design sense: 6.** Clean and accessible, but I spent my time on correctness and did not do visual polish.
-- **Problem-solving: 8.** I traced CI, npm and price problems to root causes instead of retrying.
-- **Product thinking: 7.** Honest verdicts (no invented savings), share loop and conversations shaped the design, but I only completed one interview.
+- **Discipline: 7.** I committed on every day of the window and logged each day, but I started late on day one and left documentation and deployment to the last two days.
+- **Code quality: 7.** Typed code, small pure functions and 27 passing automated tests, but some UI code is repetitive and the rate limits are in memory.
+- **Design sense: 6.** Clean and functional, with Lighthouse mobile scores of 89 for performance, 100 for accessibility and 100 for best practices. I prioritised correctness over visual polish.
+- **Problem-solving: 8.** I worked through CI, npm, pricing and configuration issues by identifying their causes.
+- **Product thinking: 7.** Transparent savings estimates, shareable reports and customer feedback shaped the design, but I only completed one genuine customer interview.
